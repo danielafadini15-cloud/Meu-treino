@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#194032">
+<title>Meu Treino · Treino 5 dias</title>
+<style>
+:root{--green:#194032;--green2:#23684d;--mint:#edf5ef;--bg:#f5f7f5;--ink:#202b24;--muted:#68766d;--line:#e1e7e2}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+header{background:linear-gradient(120deg,var(--green),var(--green2));color:white;padding:24px 18px 22px;border-radius:0 0 28px 28px}
+h1{font-size:27px;margin:0}header p{font-size:15px;margin:6px 0 0;color:#d8e5db}
+nav{display:flex;gap:8px;padding:12px;position:sticky;top:0;z-index:3;background:var(--bg);max-width:820px;margin:auto}
+nav button{border:1px solid var(--line);border-radius:14px;background:white;padding:12px 14px;font-weight:750;color:var(--green);flex:1;font-size:15px}
+nav button.active{background:var(--green);color:white}
+main{max-width:820px;margin:auto;padding:12px}
+.panel,.exercise,.history{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+h2{font-size:22px;margin:4px 0}h3{font-size:19px;margin:4px 0 12px}.sub,.muted{color:var(--muted)}.sub{font-size:14px;margin:4px 0 12px}
+.progressrow{display:flex;justify-content:space-between;font-weight:700;font-size:13px}.progress{height:8px;background:#e5e9e6;border-radius:99px;overflow:hidden;margin-top:8px}.fill{height:100%;background:#579466;width:0;transition:.2s}
+.exhead{display:flex;gap:10px;align-items:flex-start}.exnum{background:var(--mint);color:var(--green);font-weight:800;border-radius:9px;padding:6px 9px}.exname{font-weight:800;font-size:16px}.meta{color:#45644d;font-weight:700;font-size:13px;margin-top:4px}.note{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0}
+.checks{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.check{display:flex;align-items:center;gap:5px;background:#f0f4f1;padding:7px 9px;border-radius:9px;font-size:12px}.check input{accent-color:var(--green);width:18px;height:18px}
+.fields,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:13px;color:var(--muted)}input,select{width:100%;padding:12px;border:1px solid #d5ddd7;border-radius:11px;margin-top:5px;font-size:16px;background:white;color:var(--ink)}
+button.action{border:0;border-radius:12px;padding:12px 14px;font-weight:750;background:var(--green);color:white;font-size:15px}button.secondary{background:#e7ece8;color:#34483a}button.danger{background:#fae8e5;color:#8b3027}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tip{background:var(--mint);border-radius:13px;padding:13px;font-size:14px;line-height:1.55}.historyItem{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+a.video{display:inline-block;margin-top:10px;color:#1265c2;font-size:13px;font-weight:700;text-decoration:none}
+.hide{display:none!important}.result{background:var(--mint);padding:14px;border-radius:14px;margin-top:12px;line-height:1.6}.stat{font-weight:800;color:var(--green);font-size:20px}.meal{line-height:1.6;margin:12px 0}.foot{max-width:820px;margin:auto;padding:12px 18px 24px;color:var(--muted);font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><h1>🏋️ Meu Treino</h1><p>Treino intermediário · 5 dias · cerca de 50 minutos</p></header>
+<nav><button class="active" data-tab="workout">🏋️ Treino</button><button data-tab="nutrition">🥗 Nutrição</button><button data-tab="evolution">📈 Evolução</button></nav>
+<main>
+<section id="workout">
+<div id="days"></div><div id="routine"></div>
+<div class="actions"><button class="action" id="complete">✓ Registrar treino concluído</button><button class="action secondary" id="resetDay">↺ Limpar marcações do dia</button></div>
+<section class="history panel"><h3>📈 Histórico de treinos</h3><div id="historyList"></div>
+<div class="actions"><button class="action secondary" id="export">Exportar backup</button><label class="action secondary" style="display:inline-block;cursor:pointer">Importar backup<input id="import" type="file" accept=".json" hidden></label><button class="action danger" id="clearHistory">Apagar histórico</button></div></section>
+<div class="tip"><b>Cuidados articulares:</b> mantenha amplitude confortável. Com osteoartrose no quadril e histórico de fratura de patela, evite forçar abertura/profundidade ou movimentos que provoquem dor crescente, pontada, travamento ou instabilidade. Se sintomas piorarem e persistirem, adapte e procure profissional que conheça suas condições.</div>
+</section>
+<section id="nutrition" class="hide">
+<div class="panel"><h2>Plano de déficit calórico</h2><p class="muted">Objetivo: reduzir gordura corporal preservando massa muscular e força, junto dos 5 dias de musculação. Não existe redução localizada; a gordura abdominal reduz com a perda geral.</p></div>
+<div class="panel"><h3>Calcule uma meta inicial personalizada</h3><p class="muted">Preencha os dados e toque no botão. A estimativa será calculada automaticamente.</p>
+<div class="grid2"><label>Peso atual (kg)<input id="weight" type="number" step="0.1" value="69"></label><label>Altura (cm)<input id="height" type="number" value="158"></label><label>Idade<input id="age" type="number" value="47"></label><label>Atividade fora do treino<select id="activity"><option value="1.2">Sedentária</option><option value="1.375" selected>Levemente ativa</option><option value="1.55">Moderadamente ativa</option><option value="1.725">Muito ativa</option></select></label></div>
+<button class="action" style="width:100%;margin-top:12px" id="calculate">Calcular estimativa</button><div class="result" id="calcResult">A estimativa aparecerá aqui.</div></div>
+<div class="panel"><h3>🎯 Estratégia de déficit</h3><ul class="muted"><li>Comece com déficit moderado de aproximadamente <b>300–400 kcal/dia</b> em relação à manutenção estimada, evitando cortes agressivos.</li><li>Meta gradual: cerca de <b>0,25–0,5% do peso por semana</b>. Se perder mais rápido, com fraqueza, fome intensa ou queda no treino, aumente a ingestão.</li><li>Proteína: priorize aproximadamente <b>1,6–2,0 g/kg/dia</b>, distribuída ao longo das refeições, se não houver contraindicação médica renal ou outra.</li><li>Água ao longo do dia; sono adequado e rotina de recuperação ajudam na consistência.</li></ul></div>
+<div class="panel"><h3>🍽️ Modelo simples de dia alimentar</h3>
+<div class="meal"><b>Café da manhã:</b> ovos ou iogurte natural rico em proteína + fruta + aveia/pão integral.</div>
+<div class="meal"><b>Almoço:</b> ½ prato de verduras e legumes + proteína (frango, peixe, carne magra ou ovos) + arroz e feijão, em porções ajustadas à meta.</div>
+<div class="meal"><b>Lanche:</b> fruta + iogurte/queijo cottage ou outra fonte proteica; castanhas em pequena porção.</div>
+<div class="meal"><b>Jantar:</b> estrutura semelhante ao almoço ou omelete com legumes e uma porção de carboidrato.</div>
+<div class="meal"><b>Pré/pós-treino:</b> se necessário, fruta e iogurte, ou refeição com proteína e carboidrato. Evite treinar com fome ou indisposição.</div></div>
+</section>
+<section id="evolution" class="hide">
+<div class="panel"><h2>📈 Acompanhamento da evolução</h2><p class="muted">Registre peso e medidas periodicamente. Compare médias semanais, não números isolados.</p>
+<div class="grid2"><label>Data<input id="measureDate" type="date"></label><label>Peso (kg)<input id="measureWeight" type="number" step="0.1" placeholder="Ex.: 68,5"></label><label>Cintura (cm)<input id="waist" type="number" step="0.1" placeholder="Opcional"></label><label>Observações<input id="measureNotes" type="text" placeholder="Energia, sono, etc."></label></div>
+<button class="action" style="width:100%;margin-top:12px" id="saveMeasure">Salvar registro</button></div>
+<div class="panel"><h3>Registros</h3><div id="measureList">Nenhum registro ainda.</div></div>
+<div class="tip">Se pesar 3–4 manhãs por semana não gerar ansiedade, use a média semanal. Reavalie após 2–3 semanas. O peso pode oscilar por ciclo menstrual, sal, intestino e hidratação.</div>
+</section>
+</main>
+<footer class="foot">Os dados ficam armazenados neste aparelho/navegador. Exporte um backup periodicamente. Vídeos abrem pesquisas no YouTube.</footer>
+<script>
+const workouts=[
+{day:"Segunda",name:"Inferiores A",focus:"Quadríceps + glúteos",items:[
+["Leg press 45°","4 × 10–12","Amplitude confortável; não aproximar excessivamente os joelhos do peito."],
+["Cadeira extensora","3 × 12–15","Movimento controlado, sem forçar extensão dolorosa."],
+["Hip thrust","4 × 8–12","Contraia glúteos no topo, sem hiperestender a lombar."],
+["Cadeira abdutora","3 × 15–20","Amplitude confortável para o quadril."],
+["Panturrilha","3 × 12–15","Controle a execução."]
+]},
+{day:"Terça",name:"Superiores A",focus:"Costas + ombros + bíceps",items:[
+["Puxada alta na frente","4 × 10–12","Puxe em direção ao peito sem balançar o tronco."],
+["Remada baixa","3 × 10–12","Postura estável; controle o retorno."],
+["Elevação lateral","3 × 12–15","Evite encolher os ombros."],
+["Crucifixo inverso","3 × 12–15","Foco na parte posterior dos ombros."],
+["Rosca bíceps com halteres","3 × 10–12","Evite balanço do corpo."],
+["Tríceps corda","3 × 12–15","Cotovelos estáveis junto ao corpo."]
+]},
+{day:"Quarta",name:"Inferiores B",focus:"Posteriores + glúteos",items:[
+["Stiff com halteres","4 × 8–12","Quadril para trás, coluna neutra e amplitude confortável."],
+["Mesa flexora sentada","4 × 10–12","Controle a volta."],
+["Glúteo no cabo (coice)","3 × 12–15 por perna","Não arqueie a lombar nem gire o quadril."],
+["Extensão de quadril no banco 45°","3 × 12–15","Foco no glúteo, sem hiperextender a lombar."],
+["Cadeira abdutora","3 × 15–20","Evite abertura excessiva que cause desconforto."]
+]},
+{day:"Quinta",name:"Superiores B",focus:"Peito + costas + braços + abdômen",items:[
+["Supino máquina","3 × 10–12","Movimento controlado."],
+["Supino inclinado com halteres","3 × 10–12","Carga que permita boa técnica."],
+["Remada articulada","3 × 10–12","Evite encolher os ombros."],
+["Elevação lateral","3 × 12–15","Sem impulso."],
+["Rosca bíceps no cabo","3 × 12","Controle o movimento."],
+["Tríceps no cabo","3 × 12–15","Cotovelos estáveis."],
+["Dead bug","3 × 10 por lado","Lombar controlada, movimento lento."],
+["Pallof press","3 × 12 por lado","Resista à rotação do tronco."]
+]},
+{day:"Sexta",name:"Inferiores C",focus:"Glúteos + quadríceps + posterior",items:[
+["Agachamento sumô com halter","3 × 10–12","Pés afastados confortavelmente; não force abertura ou profundidade. Joelhos alinhados aos pés."],
+["Ponte de glúteos com carga (Glute Bridge)","4 × 10–12","Deitada no chão, halter/anilha sobre o quadril; pausa de 1–2 s contraindo glúteos."],
+["Leg press horizontal","3 × 12–15","Amplitude moderada; mantenha quadril apoiado."],
+["Mesa flexora deitada","3 × 12–15","Controle a fase de retorno."],
+["Abdução de quadril no cabo","3 × 12–15 por perna","Sem inclinar ou girar o tronco."],
+["Panturrilha sentada","3 × 15–20","Pausa breve na contração."]
+]}
+];
+
+const STORAGE="meutreino_data_v1";
+let data=JSON.parse(localStorage.getItem(STORAGE)||'{"checks":{},"loads":{},"history":[],"measurements":[]}');
+data.measurements=data.measurements||[];
+let selected=0,tab="workout";
+function save(){localStorage.setItem(STORAGE,JSON.stringify(data))}
+function key(d,i){return d+"_"+i}
+function setsFrom(rep){return parseInt(rep)||3}
+function showTab(t){tab=t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));["workout","nutrition","evolution"].forEach(id=>document.getElementById(id).classList.toggle("hide",id!==t));}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderWorkout(){
+document.querySelector("#days").innerHTML=workouts.map((w,i)=>`<button class="action secondary" style="margin:3px" data-day="${i}">${w.day}</button>`).join("");
+document.querySelectorAll("#days button").forEach(b=>{b.classList.toggle("action",+b.dataset.day===selected);b.onclick=()=>{selected=+b.dataset.day;renderWorkout()}});
+let w=workouts[selected],total=0,done=0;
+let cards=w.items.map((e,i)=>{let k=key(selected,i),n=setsFrom(e[1]),checks=data.checks[k]||[],load=data.loads[k]||{};total+=n;done+=checks.filter(Boolean).length;
+return `<article class="exercise"><div class="exhead"><span class="exnum">${i+1}</span><div><div class="exname">${e[0]}</div><div class="meta">${e[1]}</div></div></div><div class="note">${e[2]}</div><div class="checks">${Array.from({length:n},(_,s)=>`<label class="check"><input type="checkbox" data-k="${k}" data-s="${s}" ${checks[s]?'checked':''}>Série ${s+1}</label>`).join("")}</div><div class="fields"><label>Carga usada<input type="text" placeholder="Ex.: 25 kg" data-load="${k}" value="${load.weight||""}"></label><label>Repetições realizadas<input type="text" placeholder="Ex.: 12, 11, 10" data-rep="${k}" value="${load.reps||""}"></label></div><a class="video" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[0]+" execução correta musculação")}">▶ Vídeo demonstrativo</a></article>`}).join("");
+let percent=total?Math.round(done/total*100):0;
+document.querySelector("#routine").innerHTML=`<h2>${w.name}</h2><div class="sub">${w.focus}</div><div class="panel"><div class="progressrow"><span>Progresso</span><span>${percent}% (${done}/${total} séries)</span></div><div class="progress"><div class="fill" style="width:${percent}%"></div></div></div>${cards}`;
+document.querySelectorAll("[data-k][data-s]").forEach(el=>el.onchange=()=>{let k=el.dataset.k,s=+el.dataset.s;data.checks[k]=data.checks[k]||[];data.checks[k][s]=el.checked;save();renderWorkout()});
+document.querySelectorAll("[data-load]").forEach(el=>el.onchange=()=>{data.loads[el.dataset.load]=data.loads[el.dataset.load]||{};data.loads[el.dataset.load].weight=el.value;save()});
+document.querySelectorAll("[data-rep]").forEach(el=>el.onchange=()=>{data.loads[el.dataset.rep]=data.loads[el.dataset.rep]||{};data.loads[el.dataset.rep].reps=el.value;save()});
+renderHistory();
+}
+function renderHistory(){let h=data.history.slice().reverse().slice(0,15);document.querySelector("#historyList").innerHTML=h.length?h.map(x=>`<div class="historyItem"><b>${x.date}</b> — ${x.day}: ${x.title}<br><small>${x.completed}/${x.total} séries concluídas</small></div>`).join(""):"<small>Seus treinos concluídos aparecerão aqui.</small>"}
+document.querySelector("#complete").onclick=()=>{let w=workouts[selected],done=0,total=0;w.items.forEach((e,i)=>{let n=setsFrom(e[1]),c=data.checks[key(selected,i)]||[];total+=n;done+=c.filter(Boolean).length});data.history.push({date:new Date().toLocaleDateString("pt-BR"),day:w.day,title:w.name,completed:done,total});save();renderHistory();alert("Registro salvo no histórico! Você marcou "+done+" de "+total+" séries.")};
+document.querySelector("#resetDay").onclick=()=>{if(confirm("Limpar as marcações deste dia? Os registros de carga/repetições e histórico serão preservados.")){workouts[selected].items.forEach((e,i)=>delete data.checks[key(selected,i)]);save();renderWorkout()}};
+document.querySelector("#clearHistory").onclick=()=>{if(confirm("Apagar todo o histórico de treinos?")){data.history=[];save();renderHistory()}};
+document.querySelector("#export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-meu-treino.json";a.click();URL.revokeObjectURL(a.href)};
+document.querySelector("#import").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let imported=JSON.parse(await f.text());if(imported.history&&imported.checks){data=imported;data.measurements=data.measurements||[];save();renderWorkout();renderMeasurements();alert("Backup restaurado!")}else alert("Arquivo de backup inválido.")}catch{alert("Não foi possível ler o backup.")}};
+function calculateCalories(){let w=Number(document.querySelector("#weight").value),h=Number(document.querySelector("#height").value),a=Number(document.querySelector("#age").value),f=Number(document.querySelector("#activity").value);let out=document.querySelector("#calcResult");if(!(w>0&&h>0&&a>0)){out.textContent="Preencha peso, altura e idade com valores válidos.";return}let bmr=10*w+6.25*h-5*a-161,tdee=bmr*f,goal=Math.max(1200,Math.round(tdee-350)),proteinLow=Math.round(w*1.6),proteinHigh=Math.round(w*2);out.innerHTML=`<b>Estimativa calculada:</b><br>Metabolismo basal: <b>${Math.round(bmr)} kcal/dia</b><br>Manutenção estimada: <b>${Math.round(tdee)} kcal/dia</b><br>Meta inicial com déficit moderado: <span class="stat">${goal} kcal/dia</span><br>Proteína diária: <b>${proteinLow}–${proteinHigh} g</b><br><small>Estimativa (Mifflin-St Jeor) e fator de atividade escolhido. Ajuste após 2–3 semanas com base na média do peso, fome, energia e desempenho. Não é avaliação médica/nutricional.</small>`;}
+document.querySelector("#calculate").addEventListener("click",calculateCalories);
+["#weight","#height","#age","#activity"].forEach(sel=>document.querySelector(sel).addEventListener("input",calculateCalories));
+calculateCalories();
+document.querySelector("#measureDate").value=new Date().toISOString().slice(0,10);
+document.querySelector("#saveMeasure").onclick=()=>{let wt=+document.querySelector("#measureWeight").value;if(!(wt>0)){alert("Informe um peso válido.");return}data.measurements.push({date:document.querySelector("#measureDate").value,weight:wt,waist:document.querySelector("#waist").value,notes:document.querySelector("#measureNotes").value});save();renderMeasurements();document.querySelector("#measureWeight").value="";document.querySelector("#waist").value="";document.querySelector("#measureNotes").value=""};
+function renderMeasurements(){let list=data.measurements.slice().reverse();document.querySelector("#measureList").innerHTML=list.length?list.map(m=>`<div class="historyItem"><b>${m.date}</b> — Peso: ${m.weight} kg ${m.waist?("| Cintura: "+m.waist+" cm"):""}<br>${m.notes||""}</div>`).join(""):"Nenhum registro ainda."}
+renderWorkout();renderMeasurements();
+// Não registra service worker nesta versão, para evitar manter a página antiga em cache.
+</script>
+</body>
+</html>
