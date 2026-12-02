@@ -142,6 +142,15 @@ document.querySelector("#saveMeasure").onclick=()=>{let wt=+document.querySelect
 function renderMeasurements(){let list=data.measurements.slice().reverse();document.querySelector("#measureList").innerHTML=list.length?list.map(m=>`<div class="historyItem"><b>${m.date}</b> — Peso: ${m.weight} kg ${m.waist?("| Cintura: "+m.waist+" cm"):""}<br>${m.notes||""}</div>`).join(""):"Nenhum registro ainda."}
 renderWorkout();renderMeasurements();
 // Não registra service worker nesta versão, para evitar manter a página antiga em cache.
-</script>
+  </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Meu Treino instalado"))
+      .catch(error => console.log("Erro:", error));
+  });
+}
+  </script>
 </body>
 </html>
